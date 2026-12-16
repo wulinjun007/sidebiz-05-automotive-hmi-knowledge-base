@@ -31,3 +31,11 @@
 - 仓库：https://github.com/wulinjun007/sidebiz-05-automotive-hmi-knowledge-base （main + gh-pages）
 - 未创建自定义 Actions workflow；使用 gh-pages 分支静态部署
 - 预期：https://wulinjun007.github.io/sidebiz-05-automotive-hmi-knowledge-base/
+
+
+## 线上核验（America/Los_Angeles 会话当日）
+- https://wulinjun007.github.io/sidebiz-05-automotive-hmi-knowledge-base/ → HTTP 200
+- styles.css / app.js / report.md / diagrams/repo-01.svg / branch-flows.svg / assets-data-*.js / samples/verified-repos.json / iterations/ROUND_LOG.md → HTTP 200
+- 仓库：https://github.com/wulinjun007/sidebiz-05-automotive-hmi-knowledge-base （main + gh-pages）
+- 未创建自定义 Actions workflow；使用 gh-pages 分支静态部署
+- has_pages=true（公开探测）
