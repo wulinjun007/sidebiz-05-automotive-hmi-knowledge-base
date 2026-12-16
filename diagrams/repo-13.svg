@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-label="cppqtdev/Qt-HMI-Display-UI">
+  <rect width="640" height="220" fill="#0e1114"/>
+  <rect x="12" y="12" width="616" height="196" rx="6" fill="#1a1f24" stroke="#3a4550"/>
+  <rect x="12" y="12" width="6" height="196" fill="#e0892f"/>
+  <text x="32" y="42" fill="#e0892f" font-family="ui-monospace,monospace" font-size="13">#13 · ★56 · 4d1959c</text>
+  <text x="32" y="68" fill="#f2f4f6" font-family="IBM Plex Sans,Segoe UI,sans-serif" font-size="17" font-weight="600">cppqtdev/Qt-HMI-Display-UI</text>
+  <text x="32" y="94" fill="#9aa3ad" font-family="IBM Plex Sans,Segoe UI,sans-serif" font-size="12">Qt/QML 汽车仪表与信息娱乐 HMI 显示原型</text>
+  <rect x="32" y="112" width="99" height="9" fill="#e0892f"/>
+  <rect x="158" y="112" width="80" height="9" fill="#e0892f" opacity=".8"/>
+  <rect x="284" y="112" width="77" height="9" fill="#f2f4f6" opacity=".55"/>
+  <rect x="410" y="112" width="99" height="9" fill="#d64545" opacity=".85"/>
+  <text x="32" y="140" fill="#9aa3ad" font-size="11" font-family="ui-monospace,monospace">适配36 协同22 追踪14 维护9 → 81</text>
+  <text x="32" y="168" fill="#f2f4f6" font-size="12" font-family="IBM Plex Sans,Segoe UI,sans-serif">状态：源码或文档可见</text>
+  <text x="32" y="190" fill="#9aa3ad" font-size="11" font-family="IBM Plex Sans,Segoe UI,sans-serif">本地 Qt；纯 UI 原型；无云依赖</text>
+</svg>

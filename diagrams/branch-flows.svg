@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="三分支总图">
+  <rect width="960" height="440" fill="#0e1114"/>
+  <text x="24" y="36" fill="#e0892f" font-family="ui-monospace,monospace" font-size="14">BRANCHES · 座舱 HMI 拆解样题</text>
+  <rect x="24" y="56" width="900" height="108" rx="6" fill="#1a1f24" stroke="#6fbf8a"/>
+  <text x="40" y="84" fill="#6fbf8a" font-size="14" font-family="IBM Plex Sans,sans-serif" font-weight="700">正常执行 Normal</text>
+  <text x="40" y="112" fill="#f2f4f6" font-size="12" font-family="IBM Plex Sans,sans-serif">脱敏帧/截图 → 逐屏 OCR+状态抽取 → 人因红线 Eval（2s/误触/语音抢占）→ StateGraph 状态机 → 知识库条目入库</text>
+  <text x="40" y="140" fill="#9aa3ad" font-size="11" font-family="ui-monospace,monospace">人工校验点：驾驶相关确认流 / 法规引用字段 / 来源截图哈希</text>
+  <rect x="24" y="180" width="900" height="108" rx="6" fill="#1a1f24" stroke="#e0892f"/>
+  <text x="40" y="208" fill="#e0892f" font-size="14" font-family="IBM Plex Sans,sans-serif" font-weight="700">模型超时 Model Timeout</text>
+  <text x="40" y="236" fill="#f2f4f6" font-size="12" font-family="IBM Plex Sans,sans-serif">保留已拆屏 checkpoint → 本地小模型续跑规则引擎 → 远程模型仅补语义标签 → 报告标「部分自动」</text>
+  <text x="40" y="264" fill="#9aa3ad" font-size="11" font-family="ui-monospace,monospace">恢复：LangGraph interrupt/resume；禁止空条目当成功</text>
+  <rect x="24" y="304" width="900" height="108" rx="6" fill="#1a1f24" stroke="#d64545"/>
+  <text x="40" y="332" fill="#d64545" font-size="14" font-family="IBM Plex Sans,sans-serif" font-weight="700">人工退回 Human Reject</text>
+  <text x="40" y="360" fill="#f2f4f6" font-size="12" font-family="IBM Plex Sans,sans-serif">人因审查否决（视线/误触/语音抢占）→ 只重跑被退回段 → 复跑 Eval 子集 → 审计谁退回、哪条红线、第几版通过</text>
+  <text x="40" y="388" fill="#9aa3ad" font-size="11" font-family="ui-monospace,monospace">审计字段写入知识库条目元数据，禁止静默覆盖</text>
+</svg>

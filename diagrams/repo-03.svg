@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-label="promptfoo/promptfoo">
+  <rect width="640" height="220" fill="#0e1114"/>
+  <rect x="12" y="12" width="616" height="196" rx="6" fill="#1a1f24" stroke="#3a4550"/>
+  <rect x="12" y="12" width="6" height="196" fill="#e0892f"/>
+  <text x="32" y="42" fill="#e0892f" font-family="ui-monospace,monospace" font-size="13">#03 · ★28507 · deffcca</text>
+  <text x="32" y="68" fill="#f2f4f6" font-family="IBM Plex Sans,Segoe UI,sans-serif" font-size="17" font-weight="600">promptfoo/promptfoo</text>
+  <text x="32" y="94" fill="#9aa3ad" font-family="IBM Plex Sans,Segoe UI,sans-serif" font-size="12">Prompt/Agent/RAG Eval 与红队：把主观人因判断变成可复现测试集</text>
+  <rect x="32" y="112" width="96" height="9" fill="#e0892f"/>
+  <rect x="158" y="112" width="99" height="9" fill="#e0892f" opacity=".8"/>
+  <rect x="284" y="112" width="104" height="9" fill="#f2f4f6" opacity=".55"/>
+  <rect x="410" y="112" width="110" height="9" fill="#d64545" opacity=".85"/>
+  <text x="32" y="140" fill="#9aa3ad" font-size="11" font-family="ui-monospace,monospace">适配35 协同27 追踪19 维护10 → 91</text>
+  <text x="32" y="168" fill="#f2f4f6" font-size="12" font-family="IBM Plex Sans,Segoe UI,sans-serif">状态：实测受限</text>
+  <text x="32" y="190" fill="#9aa3ad" font-size="11" font-family="IBM Plex Sans,Segoe UI,sans-serif">本地 CLI；用例 YAML；结果 HTML/JSON；可调远程 API 或本地模型</text>
+</svg>
