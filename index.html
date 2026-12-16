@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>方向 05｜汽车 HMI / 智能座舱行业拆解与结构化知识库</title>
+<meta name="description" content="汽车 HMI / 智能座舱结构化知识库：人因红线、状态机拆解、多智能体工作流。哑光钛黑仪表风，去 AI 味。"/>
+<link rel="stylesheet" href="styles.css"/>
+<script src="assets-data-hero.js" defer><\/script>
+<script src="assets-data-bench.js" defer><\/script>
+<script src="assets-data-night.js" defer><\/script>
+</head>
+<body>
+<nav class="topnav"><div class="inner">
+  <a class="brand" href="#top">DIR-05</a>
+  <a href="#rewrite">需求重写</a>
+  <a href="#salary">年薪分层</a>
+  <a href="#github">GitHub×18</a>
+  <a href="#bench">校验台</a>
+  <a href="#seven">7问</a>
+  <a href="#hundred">100×</a>
+  <a href="#risks">风险</a>
+  <a href="#models">思维模型</a>
+  <a href="#iters">5轮迭代</a>
+  <a href="#verify">验证</a>
+  <a href="report.md">report.md</a>
+</div></nav>
+
+<div class="wrap" id="top">
+<header class="hero">
+  <div>
+    <div class="kicker">SIDEBIZ 05 · EVIDENCE: 邻近外推 · 2026-12-16 America/Los_Angeles</div>
+    <h1>汽车 HMI / 智能座舱<br/>行业拆解与结构化知识库</h1>
+    <p class="lead">给转行与在职座舱设计师一张「可检验」的地图：按场景×交互维度拆解公开座舱行为，落到人因红线、状态机与可检索条目——不是又一份发布会截图合集。</p>
+    <p class="note">已知证据口径：国内平台未找到汽车 HMI 模板/知识库的<strong>直接成交</strong>样本；邻近外推参考小红书知识库类中位约 69 元、品牌方案库 199 元档（第三方榜单累计已售≠全站月销）。目标人群规模与付费意愿：未知。本站不编造实车数据或成交。</p>
+  </div>
+  <figure class="hero-card">
+    <img data-asset="hero" src="assets/hero-cockpit-lab.jpg" alt="哑光钛黑人因实验室桌面与状态机显示器" width="1280" height="720"/>
+    <figcaption>场景图 1 · 人因实验室桌（钛黑金属 / 琥珀仪表读数 / 冷白数据）</figcaption>
+  </figure>
+</header>
+
+<section id="rewrite">
+  <h2>第一件事 · 深度重写需求</h2>
+  <p class="sub">先回答顶尖专家标准四点，再重写方向 05 需求。</p>
+  <div class="grid-2">
+    <div class="card"><h3>① 顶尖专家会多做的事</h3>
+      <p>不只整理好看截图：会把 NHTSA / ISO 15007 视线离开时间、误触与认知负荷写进验收；标注功能安全相关显示的 ASIL 语境（至少分清信息娱乐 vs 驾驶相关告警）；设计多模态语音打断仲裁表；补弱网/传感器降级与冷启动帧率约束；为每条拆解建立可复现 Eval，而不是「我觉得合理」。</p></div>
+    <div class="card"><h3>② 一手素材（非二手整理稿）</h3>
+      <p>脱敏实车录屏与逐帧操作日志、车企量产 HMI 设计规范（授权范围内）、公开法规与标准原文、CAN/车机状态机日志、人因实验室眼动与任务完成时间原始表、OTA 前后对照版本；而不是自媒体「十大座舱」拼盘。</p></div>
+    <div class="card"><h3>③ 方法与专业工具</h3>
+      <p>方法：任务分析、状态机建模、对抗式红队（故意违规样本）、单模型基线 vs 多 Agent+规则引擎对照。工具：Kanzi / Unity / Unreal / ProtoPie / Figma、眼动与人因台架、LangGraph/Dify 类编排、Promptfoo 类 Eval、AAOS 模拟器（如多屏 IVI）。</p></div>
+    <div class="card"><h3>④ 客观依据（除你我之外）</h3>
+      <p>同一脱敏样本两次拆解的状态机节点哈希；故意植入的人因违规检出率；公开 GitHub commit 与试跑指令；标准条文可点击引用；知识库条目带来源截图哈希。缺凭证时必须标「未验证」并给出复现步骤。</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>重写后的方向 05 需求（满足上述四点）</h3>
+    <p><strong>目标：</strong>用 7 天低成本验证「结构化座舱拆解知识库」是否值得做——交付物必须能被第三方用同一脱敏样本复跑，而不是只看文案完整度。</p>
+    <p><strong>MVP：</strong>信息架构按 场景（驾驶/泊车/导航/语音/娱乐/多屏）× 交互维度（信息层级、反馈、状态、异常、人因红线）组织；首批 5–8 篇公开拆解 + 可交互校验台 + Eval 子集。</p>
+    <p><strong>验收：</strong>每篇含一手来源字段、状态机、人因检查表、失败案例；价格仅作邻近假设（免费公开 → 入门包 → 持续更新库），不写成已验证成交。</p>
+    <p><strong>底线：</strong>不搬运未授权车企资产、不卖赚钱课、不伪造实车/销量数据；上架与外发必须人工确认。</p>
+  </div>
+</section>
+
+<section id="salary">
+  <h2>第二件事 · 年薪分层 AI 工作流</h2>
+  <p class="sub">核心区分：不是谁 prompt 写得好，而是谁定义评价标准、谁掌握验证回路、谁控制目标函数。方向 05 同时反哺你的 HMI 转型主线。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>层级</th><th>AI 角色</th><th>方向 05 立刻可做</th><th>护城河</th></tr></thead>
+    <tbody>
+      <tr><td>30–80w</td><td>效率放大器</td><td>拆帧摘要、状态表草稿、JD 关键词对照、作品集案例骨架；你定框架并全量审</td><td>人因注释质量 + 可投递案例速度</td></tr>
+      <tr><td>100–300w</td><td>自动化实验台</td><td>自建拆解 Agent：OCR→状态机→红线 Eval→入库；多模型交叉复核</td><td>Eval 集与失败案例库</td></tr>
+      <tr><td>500w–千万</td><td>假设生成器+红队</td><td>设计新「座舱可测性」标尺；叫停只堆截图的路线；争资源做台架</td><td>新 benchmark / 行业标准话语权</td></tr>
+      <tr><td>上亿</td><td>路线沙盘</td><td>推演「知识库 vs 工具链 vs 培训」下注；AI 只做反证与情景压力测试</td><td>不对称决策权（非本阶段目标）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="card" style="margin-top:14px">
+    <h3>对你（游戏→HMI）可迁移的一句话</h3>
+    <p>先写裁判：2 秒视线、误触、语音抢占、驾驶锁。再让 AI 批量生成拆解，你只校准裁判并挑失败案例进作品集——副业产出直接变成主线投递弹药。</p>
+  </div>
+</section>
+
+<section id="github">
+  <h2>第三件事 · GitHub 自动化工作台研究（×18）</h2>
+  <p class="sub">统一样题：脱敏座舱截图/关键帧 + 功能清单 → 本地客户端协同远程大模型 + 本地模型 + 多智能体 → 逐屏拆解 / 人因红线 / 状态机 / 知识库条目。检索日 2026-12-16 America/Los_Angeles。打分：适配40 / 协同30 / 追踪20 / 维护10。</p>
+  <div class="card">
+    <h3>通过标准（摘要）</h3>
+    <p>状态机节点集合可哈希复现；红线至少覆盖 2s 视线 / 误触 / 语音抢占；超时可恢复；人工退回只重跑被退回段；缺 Key 标未验证。</p>
+    <p><strong>Top3 试跑状态：</strong>cockpit-agent-sim（源码可见）· LangGraph（实测受限：本机缺完整模型 Key）· Promptfoo（实测受限）。最值得移植机制：<strong>人因红线 Eval 子集 + LangGraph checkpoint 恢复</strong>。</p>
+  </div>
+  <div class="diagram" style="margin:14px 0">
+    <object data="diagrams/branch-flows.svg" type="image/svg+xml" title="三分支总图">branch flows</object>
+  </div>
+  <div id="branches" class="card">
+    <div class="branch-tabs">
+      <button class="active" data-branch="normal">正常执行</button>
+      <button data-branch="timeout">模型超时</button>
+      <button data-branch="reject">人工退回</button>
+    </div>
+    <p id="branch-copy">正常：脱敏帧 → 拆屏 Agent → 人因 Eval → StateGraph → 知识库入库。人工只抽检失败案例与驾驶确认流。</p>
+  </div>
+  <article class="repo-item card" id="repo-01">
+  <div class="diagram"><object data="diagrams/repo-01.svg" type="image/svg+xml" title="yancent-dao/cockpit-agent-sim">repo 1</object></div>
+  <div class="repo-meta">
+    <span class="score">#01 · 93分</span>
+    · <a href="https://github.com/yancent-dao/cockpit-agent-sim" rel="noopener" target="_blank">yancent-dao/cockpit-agent-sim</a>
+    · commit <code>c1b25be</code> (2026-10-23) · ★92
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>面向智能座舱业务的 Agent 框架：零后端、权限分级、确认流、卡片编排、快慢思考分层</p>
+  <p><strong>可借用：</strong>样题的座舱权限分级与确认流；把驾驶相关动作强制人工确认点接到人因红线</p>
+  <p><strong>位置：</strong>本地前端/模拟器；卡片与权限策略在客户端；模型可远程；结果落本地会话</p>
+  <pre>git clone https://github.com/yancent-dao/cockpit-agent-sim && npm i && npm run dev  # 通过：驾驶相关确认流可触发，且无后端时卡片编排仍可本地回放</pre>
+</article>
+<article class="repo-item card" id="repo-02">
+  <div class="diagram"><object data="diagrams/repo-02.svg" type="image/svg+xml" title="langchain-ai/langgraph">repo 2</object></div>
+  <div class="repo-meta">
+    <span class="score">#02 · 92分</span>
+    · <a href="https://github.com/langchain-ai/langgraph" rel="noopener" target="_blank">langchain-ai/langgraph</a>
+    · commit <code>7e673f6</code> (2026-12-16) · ★46399
+    · <span class="badge warn">实测受限</span>
+  </div>
+  <p><strong>机制：</strong>有状态图 Agent：节点/边/检查点/中断恢复，适配多步拆解与人工闸门</p>
+  <p><strong>可借用：</strong>把「拆屏→人因规则→状态机→入库」做成可恢复 StateGraph；超时从最近 checkpoint 续跑</p>
+  <p><strong>位置：</strong>本地 Python 运行时；检查点可 SQLite/Postgres；远程/本地模型可插</p>
+  <pre>pip install -U langgraph && python -c 'from langgraph.graph import StateGraph; print("ok")'  # 通过：图可编译且 interrupt 后能 resume</pre>
+</article>
+<article class="repo-item card" id="repo-03">
+  <div class="diagram"><object data="diagrams/repo-03.svg" type="image/svg+xml" title="promptfoo/promptfoo">repo 3</object></div>
+  <div class="repo-meta">
+    <span class="score">#03 · 91分</span>
+    · <a href="https://github.com/promptfoo/promptfoo" rel="noopener" target="_blank">promptfoo/promptfoo</a>
+    · commit <code>deffcca</code> (2026-12-16) · ★28507
+    · <span class="badge warn">实测受限</span>
+  </div>
+  <p><strong>机制：</strong>Prompt/Agent/RAG Eval 与红队：把主观人因判断变成可复现测试集</p>
+  <p><strong>可借用：</strong>为人因红线写固定 eval 集（2s 视线、误触、语音抢占）；多模型交叉打分</p>
+  <p><strong>位置：</strong>本地 CLI；用例 YAML；结果 HTML/JSON；可调远程 API 或本地模型</p>
+  <pre>npx promptfoo@latest eval -c samples/hmi-redline-eval.yaml  # 通过：故意违规样本检出率≥约定阈值且报告可复现</pre>
+</article>
+<article class="repo-item card" id="repo-04">
+  <div class="diagram"><object data="diagrams/repo-04.svg" type="image/svg+xml" title="langgenius/dify">repo 4</object></div>
+  <div class="repo-meta">
+    <span class="score">#04 · 90分</span>
+    · <a href="https://github.com/langgenius/dify" rel="noopener" target="_blank">langgenius/dify</a>
+    · commit <code>0c286b8</code> (2026-12-16) · ★163164
+    · <span class="badge warn">实测受限</span>
+  </div>
+  <p><strong>机制：</strong>可视化 Agentic 工作流 + RAG：工具调用、知识库、多模型路由</p>
+  <p><strong>可借用：</strong>把拆解流水线做成可运营工作流；知识库条目直接进 Dify dataset</p>
+  <p><strong>位置：</strong>Docker 本地；工作流与知识库存服务端；模型 Key 远程或本地</p>
+  <pre>git clone https://github.com/langgenius/dify && cd docker && cp .env.example .env && docker compose up -d  # 通过：上传脱敏截图跑通工作流并写出知识条目</pre>
+</article>
+<article class="repo-item card" id="repo-05">
+  <div class="diagram"><object data="diagrams/repo-05.svg" type="image/svg+xml" title="infiniflow/ragflow">repo 5</object></div>
+  <div class="repo-meta">
+    <span class="score">#05 · 89分</span>
+    · <a href="https://github.com/infiniflow/ragflow" rel="noopener" target="_blank">infiniflow/ragflow</a>
+    · commit <code>692a5a9</code> (2026-12-16) · ★95604
+    · <span class="badge warn">实测受限</span>
+  </div>
+  <p><strong>机制：</strong>Agent-native RAG 数据库：文档解析、切片、检索与 Agent 编排</p>
+  <p><strong>可借用：</strong>沉淀结构化座舱拆解条目；截图 OCR + 规范条文混合检索</p>
+  <p><strong>位置：</strong>本地 Docker；文档与向量库存本地；推理可远程</p>
+  <pre>git clone https://github.com/infiniflow/ragflow && docker compose -f docker/docker-compose.yml up -d  # 通过：同一条目二次检索 top1 稳定</pre>
+</article>
+<article class="repo-item card" id="repo-06">
+  <div class="diagram"><object data="diagrams/repo-06.svg" type="image/svg+xml" title="i99dash/dilink5-sim">repo 6</object></div>
+  <div class="repo-meta">
+    <span class="score">#06 · 88分</span>
+    · <a href="https://github.com/i99dash/dilink5-sim" rel="noopener" target="_blank">i99dash/dilink5-sim</a>
+    · commit <code>14cc577</code> (2026-06-22) · ★17
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>多屏 AAOS 座舱模拟器（IVI/仪表/副驾/HUD），可用 mock 信号或真实 VHAL</p>
+  <p><strong>可借用：</strong>样题输入可换成模拟器逐屏录屏；状态机对照真实 Car API 信号</p>
+  <p><strong>位置：</strong>本地 AAOS 模拟；信号层本地；不强制云模型</p>
+  <pre>git clone https://github.com/i99dash/dilink5-sim && follow README emulator setup  # 通过：四屏可切换且 mock 信号能驱动 UI 状态变化</pre>
+</article>
+<article class="repo-item card" id="repo-07">
+  <div class="diagram"><object data="diagrams/repo-07.svg" type="image/svg+xml" title="n8n-io/n8n">repo 7</object></div>
+  <div class="repo-meta">
+    <span class="score">#07 · 87分</span>
+    · <a href="https://github.com/n8n-io/n8n" rel="noopener" target="_blank">n8n-io/n8n</a>
+    · commit <code>646dca8</code> (2026-12-16) · ★214352
+    · <span class="badge warn">实测受限</span>
+  </div>
+  <p><strong>机制：</strong>可视化工作流自动化，原生 AI 节点，错误重试与人工等待</p>
+  <p><strong>可借用：</strong>把「模型超时→重试→人工退回」做成显式节点；对接本地文件与知识库 API</p>
+  <p><strong>位置：</strong>本地/自托管；凭据保险库；执行日志可查</p>
+  <pre>npx n8n  # 通过：导入拆解工作流 JSON，超时分支写入 error 队列且可人工 resume</pre>
+</article>
+<article class="repo-item card" id="repo-08">
+  <div class="diagram"><object data="diagrams/repo-08.svg" type="image/svg+xml" title="livekit/agents">repo 8</object></div>
+  <div class="repo-meta">
+    <span class="score">#08 · 86分</span>
+    · <a href="https://github.com/livekit/agents" rel="noopener" target="_blank">livekit/agents</a>
+    · commit <code>9a6de80</code> (2026-12-16) · ★15610
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>实时语音 Agent 框架：打断、工具调用、多模态会话</p>
+  <p><strong>可借用：</strong>语音抢占/打断仲裁的可运行沙盘；对照驾驶告警优先级</p>
+  <p><strong>位置：</strong>本地 Python agent；实时媒体可自托管；LLM/STT/TTS 可远程</p>
+  <pre>pip install livekit-agents && python examples/voice_agent.py  # 通过：说话中打断可停止播报且工具调用可审计</pre>
+</article>
+<article class="repo-item card" id="repo-09">
+  <div class="diagram"><object data="diagrams/repo-09.svg" type="image/svg+xml" title="labring/FastGPT">repo 9</object></div>
+  <div class="repo-meta">
+    <span class="score">#09 · 85分</span>
+    · <a href="https://github.com/labring/FastGPT" rel="noopener" target="_blank">labring/FastGPT</a>
+    · commit <code>f19217d</code> (2026-12-16) · ★30212
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>知识库平台：工作流编排 + 数据集 + 应用发布</p>
+  <p><strong>可借用：</strong>对外交付「可读知识库」形态；按场景×交互维度建集合</p>
+  <p><strong>位置：</strong>自托管；知识库存库；模型可配多供应商</p>
+  <pre>git clone https://github.com/labring/FastGPT && follow deploy docs  # 通过：导入 5 条脱敏拆解并可按「语音打断」标签检索</pre>
+</article>
+<article class="repo-item card" id="repo-10">
+  <div class="diagram"><object data="diagrams/repo-10.svg" type="image/svg+xml" title="crewAIInc/crewAI">repo 10</object></div>
+  <div class="repo-meta">
+    <span class="score">#10 · 84分</span>
+    · <a href="https://github.com/crewAIInc/crewAI" rel="noopener" target="_blank">crewAIInc/crewAI</a>
+    · commit <code>5b7c413</code> (2026-12-16) · ★61954
+    · <span class="badge warn">实测受限</span>
+  </div>
+  <p><strong>机制：</strong>角色化多智能体编排（拆屏员/人因审查员/状态机绘图员）</p>
+  <p><strong>可借用：</strong>固定三人 crew：拆解、红线、入库；人工只审失败案例</p>
+  <p><strong>位置：</strong>本地 Python；任务与记忆可文件化；模型远程或本地</p>
+  <pre>pip install crewai && python samples/hmi_crew.py  # 通过：三角色顺序产出且人因员可一票否决入库</pre>
+</article>
+<article class="repo-item card" id="repo-11">
+  <div class="diagram"><object data="diagrams/repo-11.svg" type="image/svg+xml" title="FlowiseAI/Flowise">repo 11</object></div>
+  <div class="repo-meta">
+    <span class="score">#11 · 83分</span>
+    · <a href="https://github.com/FlowiseAI/Flowise" rel="noopener" target="_blank">FlowiseAI/Flowise</a>
+    · commit <code>9291856</code> (2026-08-13) · ★55620
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>可视化搭建 AI Agent / 链式流程</p>
+  <p><strong>可借用：</strong>给非工程协作方拖拽调试拆解链；导出可版本化 JSON</p>
+  <p><strong>位置：</strong>本地 Node 服务；流程 JSON；模型凭据本地</p>
+  <pre>npx flowise start  # 通过：导入拆解链 JSON，节点失败可从断点重跑</pre>
+</article>
+<article class="repo-item card" id="repo-12">
+  <div class="diagram"><object data="diagrams/repo-12.svg" type="image/svg+xml" title="microsoft/autogen">repo 12</object></div>
+  <div class="repo-meta">
+    <span class="score">#12 · 82分</span>
+    · <a href="https://github.com/microsoft/autogen" rel="noopener" target="_blank">microsoft/autogen</a>
+    · commit <code>8390985</code> (2026-11-12) · ★62003
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>可编程多智能体对话与工具调用框架</p>
+  <p><strong>可借用：</strong>对抗式双模型互审人因结论</p>
+  <p><strong>位置：</strong>本地 runtime；对话轨迹可落盘；模型远程</p>
+  <pre>pip install autogen-agentchat  # 通过：双审员对同一违规样本给出可解析的同意/分歧字段</pre>
+</article>
+<article class="repo-item card" id="repo-13">
+  <div class="diagram"><object data="diagrams/repo-13.svg" type="image/svg+xml" title="cppqtdev/Qt-HMI-Display-UI">repo 13</object></div>
+  <div class="repo-meta">
+    <span class="score">#13 · 81分</span>
+    · <a href="https://github.com/cppqtdev/Qt-HMI-Display-UI" rel="noopener" target="_blank">cppqtdev/Qt-HMI-Display-UI</a>
+    · commit <code>4d1959c</code> (2023-08-12) · ★56
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>Qt/QML 汽车仪表与信息娱乐 HMI 显示原型</p>
+  <p><strong>可借用：</strong>状态机可视化对照物；仪表告警层级与信息娱乐分层示例</p>
+  <p><strong>位置：</strong>本地 Qt；纯 UI 原型；无云依赖</p>
+  <pre>git clone https://github.com/cppqtdev/Qt-HMI-Display-UI && open in Qt Creator  # 通过：仪表与 IVI 页面可切换且主题态可观察</pre>
+</article>
+<article class="repo-item card" id="repo-14">
+  <div class="diagram"><object data="diagrams/repo-14.svg" type="image/svg+xml" title="Mintplex-Labs/anything-llm">repo 14</object></div>
+  <div class="repo-meta">
+    <span class="score">#14 · 80分</span>
+    · <a href="https://github.com/Mintplex-Labs/anything-llm" rel="noopener" target="_blank">Mintplex-Labs/anything-llm</a>
+    · commit <code>05659d3</code> (2026-12-16) · ★69312
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>本地优先的一体化知识库 + Agent 工作区</p>
+  <p><strong>可借用：</strong>个人知识库落地形态；脱敏资料不出本机</p>
+  <p><strong>位置：</strong>桌面/Docker 本地；向量与文档本地；可选远程模型</p>
+  <pre>docker pull mintplexlabs/anythingllm  # 通过：导入拆解 MD 后可用自然语言问「2秒视线规则」</pre>
+</article>
+<article class="repo-item card" id="repo-15">
+  <div class="diagram"><object data="diagrams/repo-15.svg" type="image/svg+xml" title="xerrors/Yuxi">repo 15</object></div>
+  <div class="repo-meta">
+    <span class="score">#15 · 79分</span>
+    · <a href="https://github.com/xerrors/Yuxi" rel="noopener" target="_blank">xerrors/Yuxi</a>
+    · commit <code>9eb99ad</code> (2026-12-16) · ★7847
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>可私有部署多租户智能体基座：RAG、知识图谱、多智能体、MCP/沙盒</p>
+  <p><strong>可借用：</strong>知识图谱关联「场景×控件×法规条款」；权限沙盒适合敏感资料边界</p>
+  <p><strong>位置：</strong>自托管；图谱与 RAG 本地；模型可配</p>
+  <pre>git clone https://github.com/xerrors/Yuxi && follow self-host docs  # 通过：建「语音打断」实体并能链到相关条目</pre>
+</article>
+<article class="repo-item card" id="repo-16">
+  <div class="diagram"><object data="diagrams/repo-16.svg" type="image/svg+xml" title="stanfordnlp/dspy">repo 16</object></div>
+  <div class="repo-meta">
+    <span class="score">#16 · 78分</span>
+    · <a href="https://github.com/stanfordnlp/dspy" rel="noopener" target="_blank">stanfordnlp/dspy</a>
+    · commit <code>f1b0fb5</code> (2026-12-15) · ★39549
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>声明式 LM 程序 + 自动优化（metric 驱动改进拆解提示）</p>
+  <p><strong>可借用：</strong>用状态机节点 F1 / 红线检出率做 metric，自动优化拆解提示</p>
+  <p><strong>位置：</strong>本地 Python；优化轨迹可复现；模型远程或本地</p>
+  <pre>pip install dspy && python samples/optimize_hmi_extract.py  # 通过：优化后 metric 相对基线提升且种子固定可复现</pre>
+</article>
+<article class="repo-item card" id="repo-17">
+  <div class="diagram"><object data="diagrams/repo-17.svg" type="image/svg+xml" title="assafelovic/gpt-researcher">repo 17</object></div>
+  <div class="repo-meta">
+    <span class="score">#17 · 76分</span>
+    · <a href="https://github.com/assafelovic/gpt-researcher" rel="noopener" target="_blank">assafelovic/gpt-researcher</a>
+    · commit <code>149aadd</code> (2026-12-16) · ★31200
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>深度研究 Agent：多源检索与结构化报告</p>
+  <p><strong>可借用：</strong>行业拆解公开源聚合，强制引用链接</p>
+  <p><strong>位置：</strong>本地；检索可走网络；报告落 Markdown</p>
+  <pre>pip install gpt-researcher  # 通过：报告每条关键主张带可点击来源（不编造）</pre>
+</article>
+<article class="repo-item card" id="repo-18">
+  <div class="diagram"><object data="diagrams/repo-18.svg" type="image/svg+xml" title="deepset-ai/haystack">repo 18</object></div>
+  <div class="repo-meta">
+    <span class="score">#18 · 75分</span>
+    · <a href="https://github.com/deepset-ai/haystack" rel="noopener" target="_blank">deepset-ai/haystack</a>
+    · commit <code>88f1592</code> (2026-12-16) · ★27253
+    · <span class="badge warn">源码或文档可见</span>
+  </div>
+  <p><strong>机制：</strong>生产级 RAG/编排管道，组件可测可替换</p>
+  <p><strong>可借用：</strong>人因规则检索管道单元测试化；替换嵌入模型不改业务节点</p>
+  <p><strong>位置：</strong>本地 Python；管道代码化；模型可插</p>
+  <pre>pip install haystack-ai && python samples/hmi_pipeline.py  # 通过：pipeline.run 对同一文档两次 answer 引用片段一致</pre>
+</article>
+</section>
+
+<section id="bench">
+  <h2>座舱 HMI 状态机与驾驶分心约束校验台</h2>
+  <p class="sub">可切换场景，查看示意性的 2 秒视线阈值、认知负荷与降级路径。数值为教学示意，非实车标定。</p>
+  <div class="bench" id="bench">
+    <div class="scenes">
+      <button class="scene active" data-scene="adas">ADAS 接管</button>
+      <button class="scene" data-scene="voice">语音多模态打断</button>
+      <button class="scene" data-scene="tunnel">夜间隧道降亮</button>
+      <button class="scene" data-scene="hvac">盲操空调</button>
+      <figure class="hero-card" style="margin-top:8px">
+        <img data-asset="bench" src="assets/bench-distraction-console.jpg" alt="分心约束校验金属台" width="1280" height="720"/>
+        <figcaption>场景图 2 · 分心约束校验台</figcaption>
+      </figure>
+    </div>
+    <div>
+      <h3 id="bench-title">ADAS 接管提示</h3>
+      <div class="meter">
+        <div class="cell"><div class="label">视线离开（示意）</div><div class="val ok" id="m-glance">1.6s</div></div>
+        <div class="cell"><div class="label">认知负荷</div><div class="val" id="m-load">中</div></div>
+        <div class="cell"><div class="label">降级路径</div><div class="val" style="font-size:13px;line-height:1.35" id="m-path">—</div></div>
+      </div>
+      <div class="grid-3" id="bench-cards"></div>
+      <div class="chips" id="bench-chips"></div>
+      <figure class="hero-card" style="margin-top:12px">
+        <img data-asset="night" src="assets/night-tunnel-cluster.jpg" alt="夜间隧道仪表与中控降亮" width="1280" height="720"/>
+        <figcaption>场景图 3 · 夜间隧道降亮簇</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="seven">
+  <h2>第四件事 · 第一性原理 7 问</h2>
+  <div class="grid-2">
+    <div class="card"><h3>1. 惯例 vs 真理</h3><p>「先堆发布会截图」是习惯；客观约束是驾驶分心与法规可测性。多屏炫技不等于可验收交互。</p></div>
+    <div class="card"><h3>2. 基础单元与溢价</h3><p>单元=一条带来源的状态机拆解+人因表。成本主要是录像脱敏与标注时间。溢价在可检索结构、Eval 与持续更新，不在排版。</p></div>
+    <div class="card"><h3>3. 需求归属</h3><p>原始问题是「资料散、难面试复述」。可删：空泛趋势长文。先手写 5 篇再谈工具提速。</p></div>
+    <div class="card"><h3>4. 极大规模</h3><p>问题仍在：标准与车型在变。从零会先做 Eval 与权限沙盒，再谈爬虫式扩容。</p></div>
+    <div class="card"><h3>5. 护城河</h3><p>静态 PDF 易抄；护城河是迭代节奏+失败案例库+与作品集/投递闭环。</p></div>
+    <div class="card"><h3>6. 目标与坏消息</h3><p>创造可验证行业认知，赚钱是结果。坏消息：可能无人付费（邻近外推）。能接受则用 7 天验证；不接受就停。</p></div>
+    <div class="card"><h3>7. 砍冗余与危机</h3><p>砍 30%：空谈「未来座舱」、无来源对比图、未脱敏品牌炫图。危机：版权投诉→立即下架并改公开源策略。</p></div>
+    <div class="card"><h3>结论与行动</h3><p>7 天：产出 5 篇公开拆解+校验台+1 份 Eval；同步把失败案例写进 HMI 作品集；达到「可投递」硬指标后再谈上架。</p></div>
+  </div>
+</section>
+
+<section id="hundred">
+  <h2>第六件事 · 100× 能力提升（只分析，不改代码）</h2>
+  <p class="sub">基于本站静态拆解链路与校验台代码结构，从第一性原理找极限。暂不修改已构建代码。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>杠杆</th><th>证据</th><th>收益假设</th><th>验证方法</th></tr></thead>
+    <tbody>
+      <tr><td>规则引擎前置，模型后置</td><td>红线多为阈值/优先级表</td><td>单位时间可检样本 ×10–50</td><td>同 100 条样本：纯 LLM vs 规则+LLM 的时延与漏检</td></tr>
+      <tr><td>Eval 驱动提示优化（DSPy）</td><td>拆解质量不可靠时人审成本高</td><td>人工审阅分钟数 ÷5–10</td><td>固定 metric 优化前后对比</td></tr>
+      <tr><td>Checkpoint 只重跑失败段</td><td>全量重跑浪费</td><td>失败恢复成本 ÷10</td><td>注入超时，测 resume 时长</td></tr>
+      <tr><td>模拟器批量生成标注</td><td>实车获取贵</td><td>标注通量 ×10–100</td><td>AAOS/Qt 原型导出帧 vs 实车帧的迁移误差</td></tr>
+      <tr><td>知识图谱关联法规条款</td><td>条目孤立难复用</td><td>检索命中率与复用率 ↑</td><td>盲测问答正确率</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">「100×」若成立，几乎一定来自「去掉重复人审 + 批量可复现输入」，而不是把模型换成更大的那个。未跑满量实验前，标为待验证假设。</p>
+</section>
+
+<section id="risks">
+  <h2>第七件事 · 20 项风险规避（服务 HMI 主线）</h2>
+  <p class="sub">方向 05 必须反哺作品集与投递，不能变成逃避投递的新坑。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>风险</th><th>检测信号</th><th>规避动作</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>信息过载瘫痪</td><td>连续 2 天只搜车不写案例</td><td>情报任务取消；有具体 JD 再搜</td></tr>
+      <tr><td>2</td><td>完美主义知识库</td><td>拆解从未公开</td><td>本周五前必须发出 3 篇够用版</td></tr>
+      <tr><td>3</td><td>城市过度优化</td><td>仍在比较成都/重庆优劣长文</td><td>两边同时投 5–8，用回复率决策</td></tr>
+      <tr><td>4</td><td>薪酬锚定过高</td><td>只投理想包</td><td>分层：先体系岗，理想包并行</td></tr>
+      <tr><td>5</td><td>沉没成本绑游戏</td><td>作品集开头先讲游戏转行</td><td>先写座舱问题，游戏只作迁移证据</td></tr>
+      <tr><td>6</td><td>全有全无</td><td>非 OEM 不去</td><td>接受供应商/外包/车载项目中间态</td></tr>
+      <tr><td>7</td><td>工具跳跃</td><td>本月研究 Kanzi+Unity+UE</td><td>只深挖一个能出完整案例的工具</td></tr>
+      <tr><td>8</td><td>确认偏误</td><td>只收藏看好的座舱案例</td><td>每周强制记 1 条不利信息</td></tr>
+      <tr><td>9</td><td>并行分散</td><td>05 与多个副业同时开工</td><td>主线=HMI 案例；05 产出必须可进作品集</td></tr>
+      <tr><td>10</td><td>外部验证依赖</td><td>等「准备好了再投」</td><td>用投递数+面试反馈当指标</td></tr>
+      <tr><td>11</td><td>年龄焦虑</td><td>反复问是否晚了</td><td>90 天单位看投递/面试/案例</td></tr>
+      <tr><td>12</td><td>低估量产流程</td><td>案例无约束条件</td><td>主动写硬件/跨部门/版本约束</td></tr>
+      <tr><td>13</td><td>FOMO</td><td>新座舱概念立刻开坑</td><td>先问是否高于当前主线</td></tr>
+      <tr><td>14</td><td>短长期错位</td><td>只做能马上发的图</td><td>每天 1 个不可见进度（交互说明/复盘）</td></tr>
+      <tr><td>15</td><td>自我叙事固化</td><td>标题仍是「游戏转 HMI」</td><td>改成问题导向座舱命题</td></tr>
+      <tr><td>16</td><td>风险规避伪装准备</td><td>知识库永远差一篇</td><td>3 案例+简历更新=开始投递</td></tr>
+      <tr><td>17</td><td>比较对象错位</td><td>对标资深车企设计师终局</td><td>对标同样转行路径的人</td></tr>
+      <tr><td>18</td><td>AI 能力高估</td><td>拆解无人工决策注释</td><td>标注 AI 辅助+人工裁决过程</td></tr>
+      <tr><td>19</td><td>目标漂移</td><td>05 变成内容账号运营</td><td>墙上只贴：本月 3 个 HMI 案例投递</td></tr>
+      <tr><td>20</td><td>负面自我对话</td><td>「还没准备好」循环</td><td>立刻最小行动：改一页或投一个岗</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="models">
+  <h2>第八件事 · 20 个思维模型核对</h2>
+  <div class="grid-2">
+    <div class="card"><h3>1 第一性原理</h3><p>拆到「可测的人因约束+可复现状态」，删掉纯美学争论。</p></div>
+    <div class="card"><h3>2 系统思维</h3><p>多屏+语音+告警是反馈回路，不是单页 UI。</p></div>
+    <div class="card"><h3>3 概率思维</h3><p>付费意愿未知→7 天小样本验证期望值。</p></div>
+    <div class="card"><h3>4 复利思维</h3><p>Eval 与失败案例库可滚雪球；单篇爆款图不能。</p></div>
+    <div class="card"><h3>5 逆向思维</h3><p>先列如何搞砸（侵权、分心设计、假数据）再避开。</p></div>
+    <div class="card"><h3>6 二阶思维</h3><p>知识库火了可能引版权与期望膨胀。</p></div>
+    <div class="card"><h3>7 机会成本</h3><p>写第 6 篇拆解 vs 投 5 个岗，优先主线投递。</p></div>
+    <div class="card"><h3>8 边际思维</h3><p>第 20 个炫酷截图边际低；第 1 个 Eval 边际高。</p></div>
+    <div class="card"><h3>9 均值回归</h3><p>单车发布会热度会回落，结构能力留下。</p></div>
+    <div class="card"><h3>10 帕累托</h3><p>少数红线场景贡献大部分面试区分度。</p></div>
+    <div class="card"><h3>11 奥卡姆</h3><p>能用规则检出的不要先上大模型。</p></div>
+    <div class="card"><h3>12 证实偏差</h3><p>主动收集「游戏背景不被要」的 JD。</p></div>
+    <div class="card"><h3>13 认知偏误清单</h3><p>锚定理想薪、损失厌恶不敢投中间态。</p></div>
+    <div class="card"><h3>14 峰终定律</h3><p>作品集案例的峰值演示+收尾约束说明。</p></div>
+    <div class="card"><h3>15 福格 B=MAT</h3><p>投递触发：简历一键+已冻结构例。</p></div>
+    <div class="card"><h3>16 地图≠疆域</h3><p>本站模型≠实车；标注示意。</p></div>
+    <div class="card"><h3>17 能力圈</h3><p>先做交互/动效/状态，不装功能安全签字人。</p></div>
+    <div class="card"><h3>18 囚徒困境</h3><p>行业都抄截图→整体可信度崩；公开方法+私有 Eval。</p></div>
+    <div class="card"><h3>19 代理问题</h3><p>AI 助手优化「好看」与你要的「可测」不一致。</p></div>
+    <div class="card"><h3>20 反脆弱</h3><p>面试追问与退回意见用来加厚失败案例库。</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>补充模型（车载人因 / 知识库）</h3>
+    <p><strong>安全完整性分级意识：</strong>信息娱乐与驾驶相关显示不可混权。<strong>注意力资源模型：</strong>多模态不是越多越好。<strong>版本漂移控制：</strong>OTA 后条目必须重验。</p>
+  </div>
+</section>
+
+<section id="iters">
+  <h2>第九件事 · 5 轮去 AI 味迭代</h2>
+  <p class="sub">完整记录见 <a href="iterations/ROUND_LOG.md">iterations/ROUND_LOG.md</a>。</p>
+  <div class="iter"><strong>R1 材质</strong>：去掉白底三列与紫蓝霓虹；改哑光钛黑/炭金属 + 琥珀仪表 + 告警红。</div>
+  <div class="iter"><strong>R2 措辞</strong>：删除赋能/闭环/一站式等套话；证据口径前置；已知/未知分列。</div>
+  <div class="iter"><strong>R3 交互</strong>：加入可切换场景的分心约束校验台与三分支说明，避免纯静态说明书。</div>
+  <div class="iter"><strong>R4 结构图</strong>：18 库 SVG + branch-flows；控件保留 StateGraph/Eval/VHAL 英文原名。</div>
+  <div class="iter"><strong>R5 现场质感</strong>：三张场景图 + assets-data-*.js base64 回退；等宽 kicker；Chrome headless 截图检查。</div>
+</section>
+
+<section id="verify">
+  <h2>第十件事 · 价值 / 有效性 / 数据如何验证</h2>
+  <p class="sub">本说明只放在最后一页，不在前文零散标注。</p>
+  <div class="grid-2">
+    <div class="card"><h3>为什么做这个网站</h3>
+      <p>把方向 05 的十件事收成可访问、可复核的工件，方便明天直接看上线表现，并作为副业验证与 HMI 作品集的共用底板。</p></div>
+    <div class="card"><h3>有效性（做什么算有效）</h3>
+      <p>第三方能按试跑指令复现仓库核验；校验台场景切换可用；报告与 JSON 可下载；不出现伪造成交/实车标定。</p></div>
+    <div class="card"><h3>必要性</h3>
+      <p>资料分散是真痛点（已知）；付费未知→必须用公开拆解点击/咨询/进群等弱信号验证，而不是先做大而全商城。</p></div>
+    <div class="card"><h3>数据如何客观验证</h3>
+      <p>1）本页与核心资源 HTTP 200；2）verified-repos.json 中 commit 可在 GitHub 打开；3）7 天内记录：公开拆解阅读/收藏、咨询数、是否转化为作品集投递；4）Eval：故意违规样本检出；5）不把邻近品类销量写成自己的收入。</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  wulinjun007 / sidebiz-05-automotive-hmi-knowledge-base · gh-pages · 检索与核验 2026-12-16 America/Los_Angeles · 长文见 report.md
+</footer>
+</div>
+<script src="app.js"><\/script>
+</body>
+</html>
